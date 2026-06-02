@@ -6,7 +6,7 @@ const verifyToken = (req, res) => {
 
     if (!token) {
         return res.status(401).json({
-            status: success,
+            status: false,
             message: 'akses ditolak, token tidak valid!'
         });
     } 

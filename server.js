@@ -3,6 +3,7 @@ const express = require('express');
 const { Pool } = require('pg');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
+const verifyToken = require('./middleware/auth');
 const swaggerUi = require('swagger-ui-express');
 const swaggerJsdoc = require('swagger-jsdoc');
 
@@ -135,7 +136,7 @@ app.use(express.json());
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  */
-app.get('/api/reservation', async (req, res) => {
+app.get('/api/reservation', verifyToken , async (req, res) => {
     try {
         const result = await pool.query('SELECT * FROM reservation');
         res.status(200).json({ success: true, data: result.rows });
@@ -379,7 +380,7 @@ app.post('/api/reservation/login', async (req, res) => {
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  */
-app.put('/api/reservation/:id', async (req, res) => {
+app.put('/api/reservation/:id', verifyToken, async (req, res) => {
     try {
         const { nama_cust, tanggal, waktu, jumlah_orang, baby_chair_qty, no_hp } = req.body;
         const { id } = req.params;
@@ -439,7 +440,7 @@ app.put('/api/reservation/:id', async (req, res) => {
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  */
-app.delete('/api/reservation/:id', async (req, res) => {
+app.delete('/api/reservation/:id', verifyToken, async (req, res) => {
     try {
         const { id } = req.params;
         const result = await pool.query('DELETE FROM reservation WHERE id = $1 RETURNING *', [id]);
